@@ -473,87 +473,74 @@ function storageSet(key, val) {
 }
 
 // ══════════════════════════════════════════════
-// DAYS
-// Division: 2 muscle groups per day, 6 exercises
+// DAYS — 4 days, recovery plan (no weight on right foot)
+// All exercises performed seated or lying down
 // Day 1: Pecho + Triceps
 // Day 2: Espalda + Biceps
-// Day 3: Cuadriceps + Hombros
-// Day 4: Posterior (Isquios/Gluteo) + Core
-// Day 5: Pecho + Espalda (fuerza pura, compuestos pesados)
+// Day 3: Hombros + Antebrazos + Cuad/Isq (maquina sentado)
+// Day 4: Pecho + Espalda (fuerza pura, compuestos)
 // ══════════════════════════════════════════════
 var DAYS = [
   {
     id: 1, name: "Día 1", color: "#E8FF47",
     focus: "Pecho + Tríceps",
     exercises: [
-      { key: "d1_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3 min",   tip: "Movimiento principal de fuerza. Omóplatos retraídos, pies planos. Baja controlado 2–3 seg, empuje explosivo." },
-      { key: "d1_inclineB", group: "Pecho",    name: "Press Inclinado con Barra",          badge: "Pecho superior",         sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Banco a 30°. Codos a 75°. Baja hasta el pecho superior. Complementa la banca plana." },
-      { key: "d1_pecDeck",  group: "Pecho",    name: "Aperturas en Pec Deck (Mariposa)",   badge: "Pectoral (aislamiento)", sets: 3, reps: "10–12", rest: "90 seg",  tip: "Contracción máxima al cerrar. Baja lento controlando el estiramiento. No sueltes la tensión." },
-      { key: "d1_cgbench",  group: "Tríceps",  name: "Press de Banca Agarre Cerrado",      badge: "Tríceps · Pecho",        sets: 4, reps: "6–8",   rest: "2 min",   tip: "Agarre a la anchura de los hombros. Codos pegados al cuerpo. Gran ejercicio compuesto para tríceps." },
-      { key: "d1_frenchEZ", group: "Tríceps",  name: "Press Francés con Barra EZ",         badge: "Cabeza larga tríceps",   sets: 3, reps: "8–10",  rest: "90 seg",  tip: "Codos apuntan al techo sin abrirlos. Baja la barra hasta la frente. Extiende completamente." },
-      { key: "d1_triRope",  group: "Tríceps",  name: "Extensiones en Polea (Cuerda)",      badge: "Tríceps (3 cabezas)",    sets: 3, reps: "12–15", rest: "60 seg",  tip: "Codo fijo al cuerpo. Separa la cuerda al final para activar las 3 cabezas. Finalizador." }
+      { key: "d1_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3 min",   tip: "Tumbado. Omóplatos retraídos, pies apoyados en el banco o en soportes para no cargar el pie derecho. Empuje explosivo." },
+      { key: "d1_inclineB", group: "Pecho",    name: "Press Inclinado con Barra",          badge: "Pecho superior",         sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Tumbado en banco inclinado 30°. Podés elevar el pie derecho apoyándolo sobre el banco para no cargarlo." },
+      { key: "d1_pecDeck",  group: "Pecho",    name: "Aperturas en Pec Deck",              badge: "Pectoral (aislamiento)", sets: 3, reps: "10–12", rest: "90 seg",  tip: "Sentado. Sin carga en pie. Contracción máxima al cerrar. Baja lento controlando el estiramiento." },
+      { key: "d1_cgbench",  group: "Tríceps",  name: "Press de Banca Agarre Cerrado",      badge: "Tríceps · Pecho",        sets: 4, reps: "6–8",   rest: "2 min",   tip: "Tumbado. Agarre a la anchura de los hombros. Codos pegados al cuerpo. Gran compuesto para tríceps." },
+      { key: "d1_frenchEZ", group: "Tríceps",  name: "Press Francés con Barra EZ",         badge: "Cabeza larga tríceps",   sets: 3, reps: "8–10",  rest: "90 seg",  tip: "Tumbado. Codos apuntan al techo sin abrirlos. Baja la barra hasta la frente. Extiende completamente." },
+      { key: "d1_triRope",  group: "Tríceps",  name: "Extensiones en Polea (Cuerda)",      badge: "Tríceps (3 cabezas)",    sets: 3, reps: "12–15", rest: "60 seg",  tip: "Sentado en banco frente a la polea alta. Codo fijo. Separa la cuerda al final. Sin apoyar el pie derecho." }
     ]
   },
   {
     id: 2, name: "Día 2", color: "#47FFCB",
     focus: "Espalda + Bíceps",
     exercises: [
-      { key: "d2_deadlift", group: "Espalda",  name: "Peso Muerto Convencional",           badge: "Espalda · Cadena post.", sets: 5, reps: "3–5",   rest: "4 min",   tip: "El rey de la fuerza de espalda. Barra sobre el empeine, espalda neutral, empuja el suelo. Usa cinturón a partir de pesos altos." },
-      { key: "d2_rowBar",   group: "Espalda",  name: "Remo con Barra (Pendlay)",           badge: "Dorsal · Romboides",     sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Torso casi paralelo al suelo. La barra parte del suelo cada rep. Tira al ombligo retrayendo escápulas." },
-      { key: "d2_latpull",  group: "Espalda",  name: "Jalones al Pecho (Polea Alta)",      badge: "Dorsal ancho",           sets: 4, reps: "8–10",  rest: "2 min",   tip: "Lleva la barra al esternón. Codos hacia el suelo en la contracción. Baja controlado." },
-      { key: "d2_curlEZ",   group: "Bíceps",   name: "Curl con Barra EZ",                 badge: "Bíceps braquial",        sets: 4, reps: "6–8",   rest: "90 seg",  tip: "Codos fijos al cuerpo. Sube hasta 90°+ y aprieta 1 seg arriba. Baja sin soltar la tensión." },
-      { key: "d2_hammer",   group: "Bíceps",   name: "Curl Martillo con Mancuernas",       badge: "Bíceps · Braquial",      sets: 3, reps: "10–12", rest: "90 seg",  tip: "Agarre neutro. Activa el braquial además del bíceps. Alterna brazos. Peso por mano." },
-      { key: "d2_curlCable",group: "Bíceps",   name: "Curl en Polea Baja",                badge: "Bíceps (tensión total)", sets: 3, reps: "12–15", rest: "60 seg",  tip: "La polea mantiene tensión en toda la trayectoria. Finalizador ideal para bombeo y volumen." }
+      { key: "d2_rowCable", group: "Espalda",  name: "Remo en Polea Baja (Cable)",         badge: "Dorsal · Trapecio",      sets: 5, reps: "5–7",   rest: "3 min",   tip: "Sentado. El ejercicio compuesto más pesado posible sin cargar los pies. Espalda recta, tira al ombligo, retrae escápulas." },
+      { key: "d2_latpull",  group: "Espalda",  name: "Jalones al Pecho (Polea Alta)",      badge: "Dorsal ancho",           sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Sentado. Lleva la barra al esternón. Codos hacia el suelo. Baja controlado sin soltarte." },
+      { key: "d2_latClose", group: "Espalda",  name: "Jalones Agarre Cerrado Neutro",      badge: "Dorsal · Bíceps",        sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado. Agarre neutro cerrado. Codos pegados al cuerpo al bajar. Activación diferente al agarre ancho." },
+      { key: "d2_curlEZ",   group: "Bíceps",   name: "Curl con Barra EZ",                 badge: "Bíceps braquial",        sets: 4, reps: "6–8",   rest: "90 seg",  tip: "Sentado en banco. Codos fijos apoyados en los muslos. Sube hasta 90°+ y aprieta 1 seg arriba." },
+      { key: "d2_hammer",   group: "Bíceps",   name: "Curl Martillo con Mancuernas",       badge: "Bíceps · Braquial",      sets: 3, reps: "10–12", rest: "90 seg",  tip: "Sentado. Agarre neutro. Activa el braquial además del bíceps. Alterna brazos. Peso por mano." },
+      { key: "d2_curlCable",group: "Bíceps",   name: "Curl en Polea Baja",                badge: "Bíceps (tensión total)", sets: 3, reps: "12–15", rest: "60 seg",  tip: "Sentado frente a la polea. La polea mantiene tensión en toda la trayectoria. Finalizador de volumen." }
     ]
   },
   {
     id: 3, name: "Día 3", color: "#C084FC",
-    focus: "Cuádriceps + Hombros",
+    focus: "Hombros + Piernas (máquina)",
     exercises: [
-      { key: "d3_squat",    group: "Cuádriceps",name: "Sentadilla con Barra Alta",         badge: "Cuád · Glúteo",          sets: 5, reps: "3–5",   rest: "3–4 min", tip: "El ejercicio de fuerza de piernas por excelencia. Baja hasta paralelo mínimo. Rodillas alineadas con los pies." },
-      { key: "d3_legPress", group: "Cuádriceps",name: "Prensa de Piernas 45°",             badge: "Cuádriceps · Glúteo",    sets: 4, reps: "8–10",  rest: "2 min",   tip: "Pies a anchura de caderas. Baja lento 3 seg. No bloquees completamente las rodillas arriba." },
-      { key: "d3_legExt",   group: "Cuádriceps",name: "Extensión de Cuádriceps (Máquina)", badge: "Cuádriceps (aislamiento)",sets: 3, reps: "12–15", rest: "90 seg",  tip: "Extensión completa, contrae el cuádriceps 1 seg arriba. Baja controlado sin soltar el peso." },
-      { key: "d3_ohp",      group: "Hombros",   name: "Press Militar con Barra (de pie)",  badge: "Deltoides anterior",     sets: 4, reps: "5–7",   rest: "2–3 min", tip: "Compuesto pesado de hombros. Core apretado, sin arquear la espalda. Empuje vertical estricto." },
-      { key: "d3_arnold",   group: "Hombros",   name: "Press Arnold con Mancuernas",       badge: "Deltoides 3 cabezas",    sets: 3, reps: "10–12", rest: "90 seg",  tip: "Empieza con palmas hacia ti, gira al subir hasta pronación. Cubre todo el arco del deltoides. Peso por mano." },
-      { key: "d3_lateral",  group: "Hombros",   name: "Elevaciones Laterales con Mancuernas",badge: "Deltoides medial",     sets: 4, reps: "12–15", rest: "60 seg",  tip: "Codos ligeramente doblados. Sube hasta paralelo. Baja en 3 seg. Sin impulso de cintura. Peso por mano." }
+      { key: "d3_arnold",   group: "Hombros",  name: "Press Arnold con Mancuernas",        badge: "Deltoides 3 cabezas",    sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado con respaldo. Empieza con palmas hacia ti, gira al subir hasta pronación. Sin cargar el pie." },
+      { key: "d3_lateral",  group: "Hombros",  name: "Elevaciones Laterales con Mancuernas",badge: "Deltoides medial",      sets: 4, reps: "12–15", rest: "90 seg",  tip: "Sentado. Codos ligeramente doblados. Sube hasta paralelo. Baja en 3 seg. Sin impulso. Peso por mano." },
+      { key: "d3_rearDelt", group: "Hombros",  name: "Vuelos Posteriores con Mancuernas",  badge: "Deltoides posterior",    sets: 4, reps: "12–15", rest: "90 seg",  tip: "Sentado, torso inclinado 45° sobre los muslos. Abre los brazos como alas. Peso por mano." },
+      { key: "d3_legExt",   group: "Cuádriceps",name: "Extensión de Cuádriceps (Máquina)", badge: "Cuádriceps",             sets: 4, reps: "10–12", rest: "90 seg",  tip: "Sentado. Sin carga en pie. Extensión completa, contrae el cuádriceps 1 seg arriba. Baja controlado." },
+      { key: "d3_legCurl",  group: "Isquios",  name: "Curl Femoral Tumbado (Máquina)",     badge: "Isquiotibiales",         sets: 4, reps: "10–12", rest: "90 seg",  tip: "Tumbado boca abajo. Caderas pegadas al banco. Curla hasta 90°+. Baja lento. Sin cargar el pie." },
+      { key: "d3_calfMach", group: "Pantorrillas", name: "Elevación de Gemelos en Máquina (Sentado)", badge: "Gemelos · Sóleo", sets: 4, reps: "15–20", rest: "60 seg",  tip: "Sentado en máquina de gemelos. Rodillas a 90°. Sube de puntillas completamente y baja lento. Sin cargar el pie derecho — hacelo solo con el izquierdo si es necesario." }
     ]
   },
   {
-    id: 4, name: "Día 4", color: "#FF8C47",
-    focus: "Isquios · Glúteo + Core",
-    exercises: [
-      { key: "d4_rdl",      group: "Posterior", name: "Peso Muerto Rumano (Barra)",        badge: "Isquios · Glúteo",       sets: 4, reps: "5–7",   rest: "3 min",   tip: "Caderas atrás, barra roza las piernas. Espalda neutral siempre. Pausa 1 seg abajo para máxima activación." },
-      { key: "d4_legCurl",  group: "Posterior", name: "Curl Femoral Tumbado (Máquina)",    badge: "Isquiotibiales",         sets: 4, reps: "8–10",  rest: "90 seg",  tip: "Caderas pegadas al banco. Curla hasta 90°+. Baja lento controlando la fase excéntrica." },
-      { key: "d4_sumo",     group: "Posterior", name: "Sentadilla Sumo con Mancuerna",     badge: "Glúteo · Aductores",     sets: 4, reps: "10–12", rest: "90 seg",  tip: "Pies amplios, puntas afuera 45°. Baja profundo. Gran activación de glúteo y aductores. Sujeta la mancuerna colgando." },
-      { key: "d4_plank",    group: "Core",      name: "Plancha Frontal Isométrica",        badge: "Core · Transverso",      sets: 4, reps: "40 seg",rest: "45 seg",  tip: "Cuerpo recto de cabeza a talones. Aprieta glúteos y abdomen. Sin caer la cadera." },
-      { key: "d4_abWheel",  group: "Core",      name: "Rueda Abdominal",                   badge: "Core completo",          sets: 3, reps: "8–10",  rest: "60 seg",  tip: "Extiende sin arquear la zona lumbar. Si no aguantás la forma, hacelo desde las rodillas." },
-      { key: "d4_pallof",   group: "Core",      name: "Pallof Press en Polea",             badge: "Core anti-rotación",     sets: 3, reps: "10 c/lado",rest: "60 seg",tip: "Parado lateral a la polea. Empuja y regresa sin rotar el tronco. Entrena estabilidad real del core." }
-    ]
-  },
-  {
-    id: 5, name: "Día 5", color: "#FF4791",
+    id: 4, name: "Día 4", color: "#FF4791",
     focus: "Pecho + Espalda (Fuerza pura)",
     exercises: [
-      { key: "d5_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3–4 min", tip: "Día de fuerza máxima. Usa el mayor peso posible con buena técnica. Descanso completo entre series." },
-      { key: "d5_inclineDB",group: "Pecho",    name: "Press Inclinado con Mancuernas",     badge: "Pecho superior",         sets: 4, reps: "8–10",  rest: "2 min",   tip: "Banco a 30–45°. Codos a 75°. Rango completo. Mayor estiramiento que con barra. Peso por mano." },
-      { key: "d5_deadlift", group: "Espalda",  name: "Peso Muerto Convencional",           badge: "Espalda · Cadena post.", sets: 5, reps: "3–5",   rest: "4 min",   tip: "Día de fuerza máxima. Concentrá toda la energía. Barra sobre el empeine, espalda neutral, empuja el suelo." },
-      { key: "d5_rowBar",   group: "Espalda",  name: "Remo con Barra (Pendlay)",           badge: "Dorsal · Romboides",     sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Torso casi paralelo al suelo. La barra parte del suelo cada rep. Retrae escápulas en la contracción." },
-      { key: "d5_latClose", group: "Espalda",  name: "Jalones Agarre Cerrado Neutro",      badge: "Dorsal · Bíceps",        sets: 3, reps: "10–12", rest: "90 seg",  tip: "Agarre neutro cerrado. Codos pegados al cuerpo al bajar. Activación diferente al agarre ancho." },
-      { key: "d5_rearDelt", group: "Espalda",  name: "Vuelos Posteriores (Mancuernas)",    badge: "Deltoides posterior",    sets: 3, reps: "12–15", rest: "60 seg",  tip: "Torso inclinado 45°. Abre los brazos como alas. Equilibra el deltoides y protege el manguito. Peso por mano." }
+      { key: "d4_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3–4 min", tip: "Tumbado. Día de fuerza máxima. Pie derecho elevado sobre el banco. Usá el mayor peso posible con buena técnica." },
+      { key: "d4_inclineDB",group: "Pecho",    name: "Press Inclinado con Mancuernas",     badge: "Pecho superior",         sets: 4, reps: "8–10",  rest: "2 min",   tip: "Tumbado. Mayor rango que con barra. Baja hasta que codos queden bajo el banco. Peso por mano." },
+      { key: "d4_pecDeck2", group: "Pecho",    name: "Cable Crossover (Polea Media)",      badge: "Pectoral (contracción)", sets: 3, reps: "12–15", rest: "90 seg",  tip: "Sentado o de pie con apoyo. Cierra delante del pecho y aprieta 1 seg. Sin cargar el pie derecho." },
+      { key: "d4_rowCable2",group: "Espalda",  name: "Remo en Polea Baja (Cable)",         badge: "Dorsal · Trapecio",      sets: 5, reps: "5–7",   rest: "3 min",   tip: "Sentado. Compuesto de espalda más pesado del día. Espalda recta, retrae escápulas en contracción." },
+      { key: "d4_latpull2", group: "Espalda",  name: "Jalones al Pecho Agarre Ancho",      badge: "Dorsal ancho",           sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado. Agarre ancho, lleva la barra al esternón. Codos hacia el suelo. Baja controlado." },
+      { key: "d4_rowDB",    group: "Espalda",  name: "Remo con Mancuerna (1 brazo)",       badge: "Dorsal · Romboides",     sets: 3, reps: "10–12", rest: "90 seg",  tip: "Tumbado boca abajo en banco inclinado o con rodilla apoyada. Codo hacia el techo. Sin apoyar el pie derecho." }
     ]
   }
 ];
 // Group icon map
 var GROUP_ICONS = {
-  "Piernas":    "🦵",
-  "Cuádriceps": "🦵",
-  "Posterior":  "🍑",
-  "Espalda":    "🔙",
-  "Pecho":      "🏋️",
-  "Hombros":    "💛",
-  "Bíceps":     "💪",
-  "Tríceps":    "🦾",
-  "Core":       "⬛"
+  "Pecho":         "🏋️",
+  "Tríceps":       "🦾",
+  "Espalda":       "🔙",
+  "Bíceps":        "💪",
+  "Hombros":       "💛",
+  "Cuádriceps":    "🦵",
+  "Isquios":       "🦵",
+  "Pantorrillas":  "🦶",
+  "Core":          "⬛"
 };
 
 // ══════════════════════════════════════════════
