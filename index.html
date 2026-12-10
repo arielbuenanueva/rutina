@@ -1,920 +1,652 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Forja</title>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:     #0A0A0A;
-      --surf:   #141414;
-      --card:   #1C1C1C;
-      --border: #272727;
-      --acid:   #E8FF47;
-      --text:   #F2F2F2;
-      --muted:  #6A6A6A;
-      --green:  #4ADE80;
-      --r:      10px;
-      --safe-t: env(safe-area-inset-top, 0px);
-      --safe-b: env(safe-area-inset-bottom, 0px);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Forja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f0f; --card:#161616; --card2:#1c1c1c; --line:#262626;
+  --text:#f0f0f0; --soft:#b8b8b8; --muted:#7a7a7a;
+  --accent:#e8ff47; --ok:#4ade80; --warn:#f87171;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit}
+input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      min-height: 100dvh;
-      -webkit-font-smoothing: antialiased;
-      overscroll-behavior: none;
-    }
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.head{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;color:var(--accent)}
+.btn-ghost{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--soft);cursor:pointer}
 
-    /* ── SCREENS ── */
-    .screen { display: none; flex-direction: column; min-height: 100dvh; }
-    .screen.active { display: flex; }
+/* STATUS */
+.status{padding:22px 0 8px}
+.next-label{font-size:13px;color:var(--muted)}
+.next-big{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin-top:2px}
+.next-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.pills{display:flex;gap:8px;margin-top:16px}
+.pill{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--soft)}
+.pill.is-next{color:#000;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.chip b{color:var(--soft);font-weight:600}
+details.note{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--soft);line-height:1.6}
+details.note summary{cursor:pointer;font-weight:600;color:var(--text)}
+details.note p{margin-top:8px}
 
-    /* ══════════════════════════════
-       HOME
-    ══════════════════════════════ */
-    #s-home {
-      padding: calc(24px + var(--safe-t)) 20px calc(40px + var(--safe-b));
-    }
+/* SESSIONS */
+.session{padding-top:34px}
+.ses-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ses-letter{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#000;flex-shrink:0}
+.ses-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.3px}
+.ses-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.badge-next{margin-left:auto;font-size:11px;font-weight:600;color:#000;border-radius:20px;padding:3px 10px;white-space:nowrap}
 
-    .home-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 32px;
-    }
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 700;
-      letter-spacing: 3px; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: var(--surf); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 17px;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .icon-btn:active { background: var(--border); }
+.ex{background:var(--card);border:1px solid var(--line);border-left-width:3px;border-radius:12px;padding:14px;margin-bottom:10px}
+.ex-top{display:flex;align-items:flex-start;gap:10px}
+.ex-name{flex:1;background:none;border:none;text-align:left;cursor:pointer;padding:0}
+.ex-name .n{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.ex-name .t{display:block;font-size:12px;color:var(--muted);margin-top:3px;text-decoration:underline;text-underline-offset:3px}
+.ex.done .ex-name .n{color:var(--muted);text-decoration:line-through}
+.chk{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:var(--card2);cursor:pointer;color:transparent;font-size:15px;font-weight:700;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.ex.done .chk{background:var(--ok);border-color:var(--ok);color:#000}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--card2);border:1px solid var(--line);color:var(--soft)}
+.tag.sr{color:var(--accent)}
+.muscle{font-size:11px;color:var(--muted)}
+.last{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.last b{color:var(--soft);font-weight:600}
+.up{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:var(--ok);background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.25);border-radius:6px;padding:2px 8px}
+.inputs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field span{font-size:11px;color:var(--muted)}
+.in{height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;text-align:center;outline:none;-webkit-appearance:none;appearance:none}
+.in:focus{border-color:var(--accent)}
+.in::placeholder{color:#4a4a4a;font-weight:500}
+.in-w{width:78px;color:var(--accent)}
+.reps{display:flex;gap:6px}
+.in-r{width:42px;color:var(--ok)}
+.opt{font-size:12px;color:var(--muted);margin:6px 2px 14px;line-height:1.5}
+.finish{width:100%;border:none;border-radius:10px;padding:14px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#000;cursor:pointer}
+.finish.armed{background:var(--warn) !important}
 
-    .home-hero { margin-bottom: 24px; }
-    .home-eyebrow {
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--acid); margin-bottom: 8px;
-    }
-    .home-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(52px, 14vw, 72px);
-      font-weight: 700; line-height: 0.92; letter-spacing: -2px;
-    }
-    .home-title em { color: var(--acid); font-style: normal; display: block; }
+/* MODALS */
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0.85);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+.overlay.open{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;margin:0 auto;overflow:hidden}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.panel-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;line-height:1.25}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.x{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--soft);font-size:20px;line-height:1;cursor:pointer;flex-shrink:0}
+.panel-body{padding:16px 18px 20px}
+.steps{padding-left:20px;font-size:14px;color:var(--soft);line-height:1.65}
+.steps li{margin-bottom:8px}
+.mnote{margin-top:12px;font-size:13px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.55}
+.imglink{display:block;margin-top:16px;text-align:center;text-decoration:none;background:var(--accent);color:#000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;border-radius:10px;padding:13px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;margin:6px 0 10px}
+.sec-title.mt{margin-top:24px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row label{flex:1;font-size:14px}
+.row .in{width:90px;font-size:15px}
+.row .u{font-size:12px;color:var(--muted);width:24px}
+.btn-main{width:100%;margin-top:14px;border:none;border-radius:10px;padding:13px;background:var(--accent);color:#000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.btn-danger{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card2);color:var(--warn);font-weight:600;font-size:13px;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;font-weight:600;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.dn{color:var(--ok)} .dp{color:var(--warn)}
+.empty{font-size:13px;color:var(--muted);padding:8px 0}
 
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
-    .chip {
-      font-size: 11px; font-weight: 500; color: var(--muted);
-      background: var(--surf); border: 1px solid var(--border);
-      border-radius: 6px; padding: 4px 9px; white-space: nowrap;
-    }
-    .chip strong { color: var(--text); }
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--text);color:#000;font-size:14px;font-weight:600;border-radius:10px;padding:12px 16px;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,0.5);display:none;text-align:center}
+.toast.show{display:block}
 
-    .day-grid { display: flex; flex-direction: column; gap: 8px; }
-
-    .day-btn {
-      display: flex; align-items: center; gap: 14px;
-      background: var(--surf); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 14px 16px;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-      transition: background 0.15s;
-    }
-    .day-btn:active { background: var(--card); }
-    .day-btn.done { border-color: var(--green); }
-
-    .day-btn-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px; font-weight: 700;
-      color: var(--border); line-height: 1; min-width: 32px;
-    }
-    .day-btn.done .day-btn-num { color: var(--green); }
-
-    .day-btn-info { flex: 1; }
-    .day-btn-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700; line-height: 1; margin-bottom: 3px;
-    }
-    .day-btn-sub { font-size: 11px; color: var(--muted); }
-    .day-btn-arrow { font-size: 18px; color: var(--muted); }
-    .day-btn.done .day-btn-arrow { color: var(--green); }
-
-    /* ══════════════════════════════
-       ROUTINE
-    ══════════════════════════════ */
-    #s-routine {
-      padding-bottom: calc(80px + var(--safe-b));
-    }
-
-    .rtn-navbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(14px + var(--safe-t)) 16px 14px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .rtn-back {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: var(--card); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 20px; color: var(--text);
-      -webkit-tap-highlight-color: transparent; flex-shrink: 0;
-    }
-    .rtn-back:active { background: var(--border); }
-    .rtn-nav-title {
-      flex: 1;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px; font-weight: 700;
-    }
-    .rtn-done-badge {
-      font-size: 11px; font-weight: 700;
-      color: #000; background: var(--green);
-      border-radius: 6px; padding: 3px 9px;
-      display: none;
-    }
-    .rtn-done-badge.show { display: block; }
-
-    .complete-banner {
-      margin: 12px 16px 0;
-      background: rgba(74,222,128,0.08);
-      border: 1px solid rgba(74,222,128,0.25);
-      border-radius: var(--r);
-      padding: 12px 16px;
-      display: none; align-items: center; gap: 10px;
-    }
-    .complete-banner.show { display: flex; }
-    .cb-icon { font-size: 22px; }
-    .cb-text { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--green); }
-    .cb-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .ex-list {
-      padding: 12px 16px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-
-    .group-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--acid); opacity: 0.6;
-      padding: 8px 0 2px;
-    }
-    .group-label:first-child { padding-top: 2px; }
-
-    .ex-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--r); overflow: hidden;
-      transition: border-color 0.2s;
-    }
-    .ex-card.checked { border-color: var(--green); }
-
-    .ex-main {
-      padding: 14px 14px 0;
-      display: flex; align-items: flex-start; gap: 10px;
-    }
-    .ex-info { flex: 1; }
-    .ex-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700; line-height: 1.2;
-    }
-    .ex-badge {
-      display: inline-block; margin-top: 5px;
-      font-size: 10px; font-weight: 600;
-      color: #000; background: var(--acid);
-      padding: 2px 8px; border-radius: 20px;
-    }
-    .ex-tags {
-      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
-    }
-    .tag {
-      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
-    }
-    .t-sets { background: rgba(232,255,71,0.1);  color: #E8FF47; border: 1px solid rgba(232,255,71,0.2); }
-    .t-reps { background: rgba(74,222,128,0.1);  color: #4ADE80; border: 1px solid rgba(74,222,128,0.2); }
-    .t-rest { background: rgba(148,163,184,0.08);color: #94A3B8; border: 1px solid rgba(148,163,184,0.15); }
-
-    /* checkbox */
-    .ex-check {
-      width: 28px; height: 28px; border-radius: 8px;
-      border: 2px solid var(--border); background: var(--surf);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; font-size: 15px;
-      color: transparent; font-weight: 700;
-      -webkit-tap-highlight-color: transparent;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .ex-check.done { border-color: var(--green); background: var(--green); color: #000; }
-
-    /* weight row */
-    .ex-weight-row {
-      display: flex; align-items: center; gap: 8px;
-      padding: 10px 14px 12px; margin-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-    .ew-label {
-      font-size: 10px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      color: var(--muted); white-space: nowrap;
-    }
-    .ew-input {
-      flex: 1;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px; font-weight: 700;
-      color: var(--acid);
-      background: transparent; border: none;
-      border-bottom: 1px solid rgba(232,255,71,0.3);
-      outline: none; padding: 2px 4px;
-      min-width: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .ew-unit {
-      font-size: 13px; font-weight: 600; color: var(--muted);
-      white-space: nowrap;
-    }
-    .ew-save {
-      padding: 6px 14px; border-radius: 7px;
-      background: var(--acid); color: #000; border: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 700;
-      cursor: pointer; flex-shrink: 0;
-      -webkit-tap-highlight-color: transparent;
-      transition: opacity 0.15s;
-    }
-    .ew-save:active { opacity: 0.8; }
-
-    .ex-tip {
-      font-size: 11px; color: var(--muted); line-height: 1.6;
-      padding: 0 14px 12px;
-      border-left: 2px solid var(--border);
-      margin: 0 14px 12px;
-    }
-
-    /* bottom bar */
-    .rtn-bottom {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      padding: 10px 16px calc(10px + var(--safe-b));
-      background: rgba(10,10,10,0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: flex; gap: 8px;
-    }
-    .btn-sec {
-      flex: 1; padding: 14px 10px; border-radius: var(--r);
-      background: var(--card); color: var(--muted);
-      border: 1px solid var(--border);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 700;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .btn-sec:active { background: var(--border); }
-    .btn-pri {
-      flex: 1; padding: 14px 10px; border-radius: var(--r);
-      background: var(--acid); color: #000; border: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 700;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .btn-pri:active { opacity: 0.85; }
-
-    /* ══════════════════════════════
-       SETTINGS
-    ══════════════════════════════ */
-    #s-settings {
-      padding: calc(20px + var(--safe-t)) 20px calc(40px + var(--safe-b));
-    }
-    .set-top {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
-    }
-    .set-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px; font-weight: 700;
-    }
-
-    .set-section {
-      background: var(--surf); border: 1px solid var(--border);
-      border-radius: var(--r); overflow: hidden; margin-bottom: 16px;
-    }
-    .set-section-hd {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--muted); padding: 12px 16px 8px;
-    }
-    .set-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 11px 16px; border-top: 1px solid var(--border);
-    }
-    .set-row-label { flex: 1; font-size: 13px; font-weight: 500; }
-    .set-row-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .set-input {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700; color: var(--text);
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 6px; padding: 6px 10px;
-      width: 88px; text-align: right; outline: none;
-    }
-    .set-input:focus { border-color: var(--acid); }
-    .set-unit { font-size: 12px; color: var(--muted); min-width: 22px; }
-
-    .set-save-btn {
-      width: 100%; padding: 14px; border-radius: var(--r);
-      background: var(--acid); color: #000; border: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .set-save-btn:active { opacity: 0.85; }
-
-    .log-table { width: 100%; border-collapse: collapse; }
-    .log-table th {
-      font-size: 10px; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; color: var(--muted);
-      padding: 8px 16px; text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    .log-table td { font-size: 12px; padding: 9px 16px; border-bottom: 1px solid var(--border); }
-    .log-table tr:last-child td { border-bottom: none; }
-    .log-wval { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
-    .log-neg  { color: var(--green); }
-    .log-pos  { color: #F87171; }
-    .log-empty { padding: 14px 16px; font-size: 12px; color: var(--muted); }
-
-    @media (min-width: 540px) {
-      #s-home, #s-routine, #s-settings { max-width: 480px; margin: 0 auto; }
-      .rtn-bottom { max-width: 480px; left: 50%; transform: translateX(-50%); border-radius: var(--r) var(--r) 0 0; }
-    }
-  </style>
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-<!-- ══════════════════════════════
-     HOME
-══════════════════════════════ -->
-<div id="s-home" class="screen active">
-  <div class="home-top">
-    <span class="logo">Forja</span>
-    <div class="icon-btn" id="btnOpenSettings">⚙️</div>
+<header>
+  <div class="wrap head">
+    <span class="brand">Forja</span>
+    <button class="btn-ghost" id="openSettings" type="button">Ajustes</button>
   </div>
+</header>
 
-  <div class="home-hero">
-    <div class="home-eyebrow">Full Body · 5 días</div>
-    <h1 class="home-title"><em>Forja</em></h1>
-  </div>
+<main class="wrap">
+  <div id="status"></div>
+  <div id="sessions"></div>
+</main>
 
-  <div class="chips" id="profileChips"></div>
-  <div class="day-grid" id="dayGrid"></div>
-</div>
-
-<!-- ══════════════════════════════
-     ROUTINE
-══════════════════════════════ -->
-<div id="s-routine" class="screen">
-  <div class="rtn-navbar">
-    <div class="rtn-back" id="btnBack">&#8592;</div>
-    <div class="rtn-nav-title" id="rtnTitle"></div>
-    <div class="rtn-done-badge" id="rtnDoneBadge">✓ Listo</div>
-  </div>
-
-  <div class="complete-banner" id="completeBanner">
-    <span class="cb-icon">🏆</span>
-    <div>
-      <div class="cb-text">Día completado</div>
-      <div class="cb-sub">Todos los ejercicios marcados.</div>
-    </div>
-  </div>
-
-  <div class="ex-list" id="exList"></div>
-
-  <div class="rtn-bottom">
-    <button class="btn-sec" id="btnPrev">&#8592; Anterior</button>
-    <button class="btn-pri" id="btnNext">Siguiente &#8594;</button>
-  </div>
-</div>
-
-<!-- ══════════════════════════════
-     SETTINGS
-══════════════════════════════ -->
-<div id="s-settings" class="screen">
-  <div class="set-top">
-    <div class="icon-btn" id="btnCloseSettings">&#8592;</div>
-    <span class="set-title">Ajustes</span>
-  </div>
-
-  <div class="set-section">
-    <div class="set-section-hd">Medidas corporales</div>
-    <div class="set-row">
-      <div class="set-row-label">
-        Peso
-        <div class="set-row-sub">Se registra al guardar</div>
+<!-- EXERCISE MODAL -->
+<div class="overlay" id="exModal" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title" id="exTitle"></div>
+        <div class="panel-sub" id="exSub"></div>
       </div>
-      <input class="set-input" id="inWeight" type="text" inputmode="decimal">
-      <span class="set-unit">kg</span>
+      <button class="x" id="exClose" type="button" aria-label="Cerrar">&times;</button>
     </div>
-    <div class="set-row">
-      <div class="set-row-label">% Grasa</div>
-      <input class="set-input" id="inFat" type="text" inputmode="decimal">
-      <span class="set-unit">%</span>
+    <div class="panel-body">
+      <ol class="steps" id="exSteps"></ol>
+      <div class="mnote" id="exNote"></div>
+      <a class="imglink" id="exImg" href="#" target="_blank" rel="noopener">Ver imágenes del ejercicio</a>
     </div>
-    <div class="set-row">
-      <div class="set-row-label">% Músculo</div>
-      <input class="set-input" id="inMuscle" type="text" inputmode="decimal">
-      <span class="set-unit">%</span>
-    </div>
-    <div class="set-row">
-      <div class="set-row-label">Altura</div>
-      <input class="set-input" id="inHeight" type="text" inputmode="numeric">
-      <span class="set-unit">cm</span>
-    </div>
-  </div>
-  <button class="set-save-btn" id="btnSaveProfile">Guardar medidas</button>
-
-  <div class="set-section" style="margin-top:20px">
-    <div class="set-section-hd">Historial semanal</div>
-    <div id="logContent"></div>
   </div>
 </div>
+
+<!-- SETTINGS MODAL -->
+<div class="overlay" id="setModal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title" id="setTitle">Ajustes</div>
+      <button class="x" id="setClose" type="button" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="panel-body">
+      <div class="sec-title">Medidas corporales</div>
+      <div class="row"><label for="inWeight">Peso</label><input class="in" id="inWeight" type="text" inputmode="decimal"><span class="u">kg</span></div>
+      <div class="row"><label for="inFat">Grasa</label><input class="in" id="inFat" type="text" inputmode="decimal"><span class="u">%</span></div>
+      <div class="row"><label for="inMuscle">Músculo</label><input class="in" id="inMuscle" type="text" inputmode="decimal"><span class="u">%</span></div>
+      <div class="row"><label for="inHeight">Altura</label><input class="in" id="inHeight" type="text" inputmode="numeric"><span class="u">cm</span></div>
+      <div class="row"><label for="inGoal">Meta de peso</label><input class="in" id="inGoal" type="text" inputmode="decimal"><span class="u">kg</span></div>
+      <button class="btn-main" id="saveProfile" type="button">Guardar medidas</button>
+
+      <div class="sec-title mt">Historial de medidas</div>
+      <div id="bodyLogWrap"></div>
+
+      <div class="sec-title mt">Sesiones registradas</div>
+      <div id="histWrap"></div>
+      <button class="btn-danger" id="clearHist" type="button">Borrar historial de sesiones</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 
-// ══════════════════════════════════════════════
-// STORAGE
-// ══════════════════════════════════════════════
-function storageGet(key, def) {
-  try {
-    var v = localStorage.getItem(key);
-    return v !== null ? JSON.parse(v) : def;
-  } catch (e) {
-    return def;
-  }
-}
-function storageSet(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-}
+/* ---------- storage ---------- */
+function sGet(k, d){ try{ var v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : d; }catch(e){ return d; } }
+function sSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
-// ══════════════════════════════════════════════
-// DAYS — 4 days, recovery plan (no weight on right foot)
-// All exercises performed seated or lying down
-// Day 1: Pecho + Triceps
-// Day 2: Espalda + Biceps
-// Day 3: Hombros + Antebrazos + Cuad/Isq (maquina sentado)
-// Day 4: Pecho + Espalda (fuerza pura, compuestos)
-// ══════════════════════════════════════════════
-var DAYS = [
-  {
-    id: 1, name: "Día 1", color: "#E8FF47",
-    focus: "Pecho + Tríceps",
-    exercises: [
-      { key: "d1_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3 min",   tip: "Tumbado. Omóplatos retraídos, pies apoyados en el banco o en soportes para no cargar el pie derecho. Empuje explosivo." },
-      { key: "d1_inclineB", group: "Pecho",    name: "Press Inclinado con Barra",          badge: "Pecho superior",         sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Tumbado en banco inclinado 30°. Podés elevar el pie derecho apoyándolo sobre el banco para no cargarlo." },
-      { key: "d1_pecDeck",  group: "Pecho",    name: "Aperturas en Pec Deck",              badge: "Pectoral (aislamiento)", sets: 3, reps: "10–12", rest: "90 seg",  tip: "Sentado. Sin carga en pie. Contracción máxima al cerrar. Baja lento controlando el estiramiento." },
-      { key: "d1_cgbench",  group: "Tríceps",  name: "Press de Banca Agarre Cerrado",      badge: "Tríceps · Pecho",        sets: 4, reps: "6–8",   rest: "2 min",   tip: "Tumbado. Agarre a la anchura de los hombros. Codos pegados al cuerpo. Gran compuesto para tríceps." },
-      { key: "d1_frenchEZ", group: "Tríceps",  name: "Press Francés con Barra EZ",         badge: "Cabeza larga tríceps",   sets: 3, reps: "8–10",  rest: "90 seg",  tip: "Tumbado. Codos apuntan al techo sin abrirlos. Baja la barra hasta la frente. Extiende completamente." },
-      { key: "d1_triRope",  group: "Tríceps",  name: "Extensiones en Polea (Cuerda)",      badge: "Tríceps (3 cabezas)",    sets: 3, reps: "12–15", rest: "60 seg",  tip: "Sentado en banco frente a la polea alta. Codo fijo. Separa la cuerda al final. Sin apoyar el pie derecho." }
-    ]
-  },
-  {
-    id: 2, name: "Día 2", color: "#47FFCB",
-    focus: "Espalda + Bíceps",
-    exercises: [
-      { key: "d2_rowCable", group: "Espalda",  name: "Remo en Polea Baja (Cable)",         badge: "Dorsal · Trapecio",      sets: 5, reps: "5–7",   rest: "3 min",   tip: "Sentado. El ejercicio compuesto más pesado posible sin cargar los pies. Espalda recta, tira al ombligo, retrae escápulas." },
-      { key: "d2_latpull",  group: "Espalda",  name: "Jalones al Pecho (Polea Alta)",      badge: "Dorsal ancho",           sets: 4, reps: "6–8",   rest: "2–3 min", tip: "Sentado. Lleva la barra al esternón. Codos hacia el suelo. Baja controlado sin soltarte." },
-      { key: "d2_latClose", group: "Espalda",  name: "Jalones Agarre Cerrado Neutro",      badge: "Dorsal · Bíceps",        sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado. Agarre neutro cerrado. Codos pegados al cuerpo al bajar. Activación diferente al agarre ancho." },
-      { key: "d2_curlEZ",   group: "Bíceps",   name: "Curl con Barra EZ",                 badge: "Bíceps braquial",        sets: 4, reps: "6–8",   rest: "90 seg",  tip: "Sentado en banco. Codos fijos apoyados en los muslos. Sube hasta 90°+ y aprieta 1 seg arriba." },
-      { key: "d2_hammer",   group: "Bíceps",   name: "Curl Martillo con Mancuernas",       badge: "Bíceps · Braquial",      sets: 3, reps: "10–12", rest: "90 seg",  tip: "Sentado. Agarre neutro. Activa el braquial además del bíceps. Alterna brazos. Peso por mano." },
-      { key: "d2_curlCable",group: "Bíceps",   name: "Curl en Polea Baja",                badge: "Bíceps (tensión total)", sets: 3, reps: "12–15", rest: "60 seg",  tip: "Sentado frente a la polea. La polea mantiene tensión en toda la trayectoria. Finalizador de volumen." }
-    ]
-  },
-  {
-    id: 3, name: "Día 3", color: "#C084FC",
-    focus: "Hombros + Piernas (máquina)",
-    exercises: [
-      { key: "d3_arnold",   group: "Hombros",  name: "Press Arnold con Mancuernas",        badge: "Deltoides 3 cabezas",    sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado con respaldo. Empieza con palmas hacia ti, gira al subir hasta pronación. Sin cargar el pie." },
-      { key: "d3_lateral",  group: "Hombros",  name: "Elevaciones Laterales con Mancuernas",badge: "Deltoides medial",      sets: 4, reps: "12–15", rest: "90 seg",  tip: "Sentado. Codos ligeramente doblados. Sube hasta paralelo. Baja en 3 seg. Sin impulso. Peso por mano." },
-      { key: "d3_rearDelt", group: "Hombros",  name: "Vuelos Posteriores con Mancuernas",  badge: "Deltoides posterior",    sets: 4, reps: "12–15", rest: "90 seg",  tip: "Sentado, torso inclinado 45° sobre los muslos. Abre los brazos como alas. Peso por mano." },
-      { key: "d3_legExt",   group: "Cuádriceps",name: "Extensión de Cuádriceps (Máquina)", badge: "Cuádriceps",             sets: 4, reps: "10–12", rest: "90 seg",  tip: "Sentado. Sin carga en pie. Extensión completa, contrae el cuádriceps 1 seg arriba. Baja controlado." },
-      { key: "d3_legCurl",  group: "Isquios",  name: "Curl Femoral Tumbado (Máquina)",     badge: "Isquiotibiales",         sets: 4, reps: "10–12", rest: "90 seg",  tip: "Tumbado boca abajo. Caderas pegadas al banco. Curla hasta 90°+. Baja lento. Sin cargar el pie." },
-      { key: "d3_calfMach", group: "Pantorrillas", name: "Elevación de Gemelos en Máquina (Sentado)", badge: "Gemelos · Sóleo", sets: 4, reps: "15–20", rest: "60 seg",  tip: "Sentado en máquina de gemelos. Rodillas a 90°. Sube de puntillas completamente y baja lento. Sin cargar el pie derecho — hacelo solo con el izquierdo si es necesario." }
-    ]
-  },
-  {
-    id: 4, name: "Día 4", color: "#FF4791",
-    focus: "Pecho + Espalda (Fuerza pura)",
-    exercises: [
-      { key: "d4_bench",    group: "Pecho",    name: "Press de Banca con Barra",           badge: "Pectoral mayor",         sets: 5, reps: "3–5",   rest: "3–4 min", tip: "Tumbado. Día de fuerza máxima. Pie derecho elevado sobre el banco. Usá el mayor peso posible con buena técnica." },
-      { key: "d4_inclineDB",group: "Pecho",    name: "Press Inclinado con Mancuernas",     badge: "Pecho superior",         sets: 4, reps: "8–10",  rest: "2 min",   tip: "Tumbado. Mayor rango que con barra. Baja hasta que codos queden bajo el banco. Peso por mano." },
-      { key: "d4_pecDeck2", group: "Pecho",    name: "Cable Crossover (Polea Media)",      badge: "Pectoral (contracción)", sets: 3, reps: "12–15", rest: "90 seg",  tip: "Sentado o de pie con apoyo. Cierra delante del pecho y aprieta 1 seg. Sin cargar el pie derecho." },
-      { key: "d4_rowCable2",group: "Espalda",  name: "Remo en Polea Baja (Cable)",         badge: "Dorsal · Trapecio",      sets: 5, reps: "5–7",   rest: "3 min",   tip: "Sentado. Compuesto de espalda más pesado del día. Espalda recta, retrae escápulas en contracción." },
-      { key: "d4_latpull2", group: "Espalda",  name: "Jalones al Pecho Agarre Ancho",      badge: "Dorsal ancho",           sets: 4, reps: "8–10",  rest: "2 min",   tip: "Sentado. Agarre ancho, lleva la barra al esternón. Codos hacia el suelo. Baja controlado." },
-      { key: "d4_rowDB",    group: "Espalda",  name: "Remo con Mancuerna (1 brazo)",       badge: "Dorsal · Romboides",     sets: 3, reps: "10–12", rest: "90 seg",  tip: "Tumbado boca abajo en banco inclinado o con rodilla apoyada. Codo hacia el techo. Sin apoyar el pie derecho." }
-    ]
-  }
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function pad(n){ return n < 10 ? "0" + n : String(n); }
+function fmtDate(iso){ var d = new Date(iso); if(isNaN(d.getTime())) return ""; return pad(d.getDate()) + "/" + pad(d.getMonth() + 1); }
+function fmtNum(v){ return (v === null || v === undefined || v === "") ? "" : String(v).replace(".", ","); }
+function parseNum(s){ return parseFloat(String(s === undefined || s === null ? "" : s).replace(",", ".")); }
+
+/* ---------- training plan ---------- */
+var REINTRO = "Vuelta a la carga: en las semanas 1 y 2 usá un peso que te deje 3 o 4 reps de sobra. Si aparece dolor en el borde externo del pie derecho o hinchazón al día siguiente, bajá la carga.";
+
+var SESSIONS = [
+  { id:"A", color:"#e8ff47", sub:"Sentadilla, banca y remo en polea", ex:[
+    { k:"a_squat", n:"Sentadilla con barra", m:"Cuádriceps y glúteo", sets:4, reps:8, rest:"3 min", inc:"2,5 kg", q:"barbell back squat proper form",
+      steps:["Barra apoyada sobre los trapecios, no sobre la nuca. Pies a la anchura de los hombros, puntas levemente hacia afuera.",
+             "Tomá aire, apretá el abdomen y bajá llevando la cadera atrás y abajo, con las rodillas siguiendo la dirección de los pies.",
+             "Bajá hasta que el muslo quede al menos paralelo al piso, con la espalda neutra.",
+             "Subí empujando el piso con todo el pie: talón, base del dedo gordo y borde externo."],
+      note:REINTRO },
+    { k:"a_bench", n:"Press de banca con barra", m:"Pectoral mayor", sets:4, reps:8, rest:"2–3 min", inc:"2,5 kg", q:"barbell bench press proper form",
+      steps:["Acostado con los ojos debajo de la barra, omóplatos juntos y hacia abajo, pies firmes en el piso.",
+             "Agarre algo más ancho que los hombros. Bajá la barra controlada hasta la parte baja del pecho, con los codos a 45–70° del torso.",
+             "Tocá el pecho sin rebotar y empujá hacia arriba.",
+             "Los glúteos quedan apoyados en el banco durante toda la serie."],
+      note:"Mismo peso en las 4 series. Cuando completes 4×8 con buena técnica, subí 2,5 kg la próxima vez." },
+    { k:"a_rowCable", n:"Remo en polea baja", m:"Dorsal y trapecio", sets:4, reps:8, rest:"2 min", inc:"2,5 kg", q:"seated cable row proper form",
+      steps:["Sentado, rodillas levemente flexionadas, espalda recta.",
+             "Tirá del agarre hacia el ombligo llevando los codos atrás, cerca del cuerpo.",
+             "Juntá los omóplatos al final y sostené 1 segundo.",
+             "Volvé estirando los brazos sin redondear la espalda ni balancear el torso."],
+      note:"El torso se mantiene quieto: si necesitás tirar hacia atrás con el cuerpo, el peso es demasiado." },
+    { k:"a_arnold", n:"Press Arnold sentado", m:"Deltoides", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"arnold press proper form",
+      steps:["Sentado con respaldo, mancuernas a la altura del pecho y palmas mirando hacia vos.",
+             "Al empujar hacia arriba, girá las muñecas hasta que las palmas miren hacia adelante.",
+             "Extendé los brazos arriba sin chocar las mancuernas.",
+             "Bajá invirtiendo el giro, controlando el descenso."],
+      note:"El peso indicado es por mancuerna." },
+    { k:"a_legCurl", n:"Curl femoral tumbado", m:"Isquiotibiales", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"lying leg curl machine proper form",
+      steps:["Boca abajo en la máquina, el rodillo justo encima de los talones y las rodillas apenas fuera del banco.",
+             "Flexioná las rodillas llevando el rodillo hacia los glúteos, sin despegar la cadera.",
+             "Apretá arriba 1 segundo.",
+             "Bajá en 2 o 3 segundos, sin dejar caer el peso."],
+      note:"Si la cadera se levanta del banco, bajá el peso." },
+    { k:"a_frenchEZ", n:"Press francés con barra EZ", m:"Tríceps", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"ez bar skull crusher proper form",
+      steps:["Acostado en el banco, barra EZ con los brazos extendidos sobre el pecho.",
+             "Con los codos fijos apuntando al techo, flexioná solo los codos y bajá la barra hacia la frente.",
+             "Extendé los brazos por completo sin abrir los codos.",
+             "Si te molestan los codos, llevá la barra un poco más atrás de la cabeza al bajar."],
+      note:"El movimiento es solo del codo: los hombros no se mueven." }
+  ]},
+  { id:"B", color:"#47ffcb", sub:"Peso muerto rumano, press inclinado y jalones", ex:[
+    { k:"b_rdl", n:"Peso muerto rumano", m:"Isquiotibiales, glúteo y zona lumbar", sets:4, reps:8, rest:"3 min", inc:"2,5 kg", q:"romanian deadlift proper form",
+      steps:["De pie, barra a la altura de los muslos, pies a la anchura de la cadera y rodillas levemente flexionadas.",
+             "Llevá la cadera hacia atrás con la barra rozando las piernas.",
+             "Bajá hasta sentir un estiramiento fuerte en la parte de atrás del muslo, normalmente a media tibia, con la espalda siempre neutra.",
+             "Subí empujando la cadera hacia adelante y apretando los glúteos."],
+      note:REINTRO },
+    { k:"b_inclineDB", n:"Press inclinado con mancuernas", m:"Pecho superior", sets:4, reps:8, rest:"2 min", inc:"el siguiente par de mancuernas", q:"incline dumbbell press proper form",
+      steps:["Banco a 30°. Mancuernas a la altura del pecho, omóplatos juntos.",
+             "Empujá hacia arriba acercando levemente las mancuernas al final.",
+             "Bajá controlado hasta sentir el estiramiento del pecho.",
+             "No arquees en exceso la espalda baja."],
+      note:"El peso indicado es por mancuerna." },
+    { k:"b_latWide", n:"Jalones al pecho, agarre ancho", m:"Dorsal ancho", sets:4, reps:8, rest:"2 min", inc:"el mínimo disponible", q:"wide grip lat pulldown proper form",
+      steps:["Sentado con los muslos trabados bajo los rodillos, agarre más ancho que los hombros.",
+             "Inclinate apenas hacia atrás y tirá la barra hacia la parte alta del pecho, llevando los codos hacia abajo.",
+             "Juntá los omóplatos abajo.",
+             "Subí controlado hasta estirar los brazos por completo."],
+      note:"La barra va al pecho, nunca detrás de la nuca." },
+    { k:"b_lateral", n:"Elevaciones laterales", m:"Deltoides medial", sets:3, reps:10, rest:"90 seg", inc:"el siguiente par de mancuernas", q:"dumbbell lateral raise proper form",
+      steps:["De pie o sentado, mancuernas a los costados y codos apenas flexionados.",
+             "Subí los brazos hacia los costados hasta la altura de los hombros.",
+             "No balancees el torso ni subas los hombros hacia las orejas.",
+             "Bajá en unos 3 segundos."],
+      note:"Es normal usar poco peso: la técnica pesa más que la carga en este ejercicio." },
+    { k:"b_legExt", n:"Extensión de cuádriceps", m:"Cuádriceps", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"leg extension machine proper form",
+      steps:["Sentado con la espalda apoyada, el rodillo sobre los tobillos y la rodilla alineada con el eje de la máquina.",
+             "Extendé las piernas hasta casi bloquear y apretá el cuádriceps 1 segundo.",
+             "Bajá controlado sin que las pesas golpeen.",
+             "Agarrate de las manijas para que la cadera no se levante."],
+      note:"Después del peso muerto rumano, este ejercicio completa el trabajo de piernas del día." },
+    { k:"b_triRope", n:"Extensiones en polea con cuerda", m:"Tríceps", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"rope triceps pushdown proper form",
+      steps:["De pie frente a la polea alta, codos pegados a los costados.",
+             "Empujá la cuerda hacia abajo hasta extender los codos por completo.",
+             "Al final separá los extremos de la cuerda hacia afuera.",
+             "Volvé sin mover los codos de su lugar."],
+      note:"Si los codos se adelantan al empujar, el peso es demasiado." }
+  ]},
+  { id:"C", color:"#c084fc", sub:"Prensa, press con mancuernas y remo a un brazo", ex:[
+    { k:"c_legPress", n:"Prensa de piernas 45°", m:"Cuádriceps y glúteo", sets:4, reps:8, rest:"2–3 min", inc:"5 kg", q:"45 degree leg press proper form",
+      steps:["Espalda y glúteos bien apoyados, pies en el centro de la plataforma a la anchura de la cadera.",
+             "Bajá la plataforma flexionando las rodillas hasta unos 90°, sin que la cadera se despegue del asiento.",
+             "Empujá con todo el pie, no solo con la punta.",
+             "No bloquees las rodillas arriba."],
+      note:REINTRO },
+    { k:"c_benchDB", n:"Press de banca con mancuernas", m:"Pectoral mayor", sets:4, reps:8, rest:"2 min", inc:"el siguiente par de mancuernas", q:"dumbbell bench press proper form",
+      steps:["Acostado, mancuernas sobre el pecho, omóplatos juntos.",
+             "Bajá controlado hasta que las mancuernas queden a los costados del pecho.",
+             "Empujá hacia arriba acercándolas sin chocarlas.",
+             "Aprovechá el estiramiento abajo, sin rebotar."],
+      note:"El peso indicado es por mancuerna." },
+    { k:"c_rowDB", n:"Remo con mancuerna a un brazo", m:"Dorsal y romboides", sets:4, reps:8, rest:"2 min", inc:"el siguiente peso de mancuerna", q:"one arm dumbbell row proper form",
+      steps:["Rodilla y mano del mismo lado apoyadas en el banco, el otro pie firme en el piso y la espalda paralela al piso.",
+             "Tirá de la mancuerna hacia la cadera, llevando el codo atrás y arriba.",
+             "Apretá la espalda 1 segundo arriba sin girar el torso.",
+             "Bajá hasta estirar el brazo por completo."],
+      note:"Las reps son por brazo: anotá las del lado más débil." },
+    { k:"c_rearDelt", n:"Vuelos posteriores", m:"Deltoides posterior", sets:3, reps:10, rest:"90 seg", inc:"el siguiente par de mancuernas", q:"bent over rear delt fly proper form",
+      steps:["Sentado en el borde del banco, torso inclinado sobre los muslos, mancuernas debajo de las piernas.",
+             "Con los codos apenas flexionados, abrí los brazos hacia los costados hasta la altura de los hombros.",
+             "Llevá las manos hacia afuera, no hacia atrás, para no usar la espalda.",
+             "Bajá controlado."],
+      note:"Usá poco peso: el deltoides posterior es un músculo chico." },
+    { k:"c_legCurlSeat", n:"Curl femoral sentado", m:"Isquiotibiales", sets:3, reps:10, rest:"90 seg", inc:"el mínimo disponible", q:"seated leg curl machine proper form",
+      steps:["Sentado, el rodillo detrás de los tobillos y la almohadilla superior trabando los muslos.",
+             "Flexioná las rodillas llevando los talones hacia abajo y atrás.",
+             "Apretá 1 segundo al final.",
+             "Volvé lento hasta casi extender las piernas."],
+      note:"Si tu gimnasio no tiene esta máquina, hacé curl femoral tumbado." },
+    { k:"c_cgBench", n:"Press de banca agarre cerrado", m:"Tríceps y pecho", sets:3, reps:8, rest:"2 min", inc:"2,5 kg", q:"close grip bench press proper form",
+      steps:["Igual que la banca, pero con las manos a la anchura de los hombros.",
+             "Bajá la barra a la parte baja del pecho con los codos cerca del cuerpo.",
+             "Empujá hasta extender los codos por completo.",
+             "No cierres el agarre más que los hombros: carga las muñecas sin trabajar más el tríceps."],
+      note:"Es el ejercicio de tríceps más pesado de la rotación." }
+  ]}
 ];
-// Group icon map
-var GROUP_ICONS = {
-  "Pecho":         "🏋️",
-  "Tríceps":       "🦾",
-  "Espalda":       "🔙",
-  "Bíceps":        "💪",
-  "Hombros":       "💛",
-  "Cuádriceps":    "🦵",
-  "Isquios":       "🦵",
-  "Pantorrillas":  "🦶",
-  "Core":          "⬛"
-};
 
-// ══════════════════════════════════════════════
-// STATE — loaded from localStorage on start
-// ══════════════════════════════════════════════
-var currentDayIdx = 0;
-var profile = storageGet("forja_profile", { weight: 97.5, fat: 30.2, muscle: 35.5, height: 180, goal: 90 });
-var bodyLog  = storageGet("forja_bodyLog",  [{ date: "Inicio", weight: 97.5, fat: 30.2, muscle: 35.5 }]);
-var weights  = storageGet("forja_weights",  {});   // { exerciseKey: "160" }
-var checked  = storageGet("forja_checked",  {});   // { exerciseKey: true }
+var ROT = ["A", "B", "C"];
+var SES = {}, EX = {};
+SESSIONS.forEach(function(s){ SES[s.id] = s; s.ex.forEach(function(e){ EX[e.k] = { ex:e, ses:s }; }); });
 
-// ══════════════════════════════════════════════
-// SCREEN MANAGEMENT
-// ══════════════════════════════════════════════
-function showScreen(id) {
-  var screens = document.querySelectorAll(".screen");
-  for (var i = 0; i < screens.length; i++) {
-    screens[i].classList.remove("active");
+/* ---------- state ---------- */
+var profile = sGet("forja_profile", { weight:97.5, fat:30.2, muscle:35.5, height:180, goal:90 });
+if(!profile || typeof profile !== "object") profile = { weight:97.5, fat:30.2, muscle:35.5, height:180, goal:90 };
+if(profile.goal === undefined) profile.goal = 90;
+var bodyLog = sGet("forja_bodyLog", [{ date:"Inicio", weight:97.5, fat:30.2, muscle:35.5 }]);
+if(!Array.isArray(bodyLog)) bodyLog = [];
+var hist = sGet("forja_sesiones", []);
+if(!Array.isArray(hist)) hist = [];
+var cur = sGet("forja_actual", {});
+if(!cur || typeof cur !== "object" || Array.isArray(cur)) cur = {};
+
+function getCur(k){
+  var c = cur[k];
+  if(!c || typeof c !== "object"){ c = { w:"", r:[], done:false }; cur[k] = c; }
+  if(!Array.isArray(c.r)) c.r = [];
+  return c;
+}
+function saveCur(){ sSet("forja_actual", cur); }
+
+function nextSession(){
+  if(!hist.length) return "A";
+  var i = ROT.indexOf(hist[hist.length - 1].s);
+  return ROT[(i + 1) % ROT.length];
+}
+function lastFor(k){
+  for(var i = hist.length - 1; i >= 0; i--){
+    var e = hist[i].ex ? hist[i].ex[k] : null;
+    if(e) return { w:e.w, r:Array.isArray(e.r) ? e.r : [], d:hist[i].d };
   }
-  document.getElementById(id).classList.add("active");
-  window.scrollTo(0, 0);
+  return null;
 }
 
-// ══════════════════════════════════════════════
-// HOME
-// ══════════════════════════════════════════════
-function renderHome() {
-  // Profile chips
-  var chipsEl = document.getElementById("profileChips");
-  chipsEl.innerHTML =
-    "<span class='chip'>&#9878;&#65039; <strong>" + profile.weight + " kg</strong></span>" +
-    "<span class='chip'>&#128207; <strong>" + profile.height + " cm</strong></span>" +
-    "<span class='chip'>&#128293; Grasa <strong>" + profile.fat + "%</strong></span>" +
-    "<span class='chip'>&#128170; Músculo <strong>" + profile.muscle + "%</strong></span>" +
-    "<span class='chip'>&#127919; Meta <strong>" + profile.goal + " kg</strong></span>";
-
-  // Day buttons
-  var grid = document.getElementById("dayGrid");
-  grid.innerHTML = "";
-  for (var i = 0; i < DAYS.length; i++) {
-    (function(dayIdx) {
-      var day = DAYS[dayIdx];
-      // Check if all exercises done
-      var allDone = true;
-      for (var j = 0; j < day.exercises.length; j++) {
-        if (!checked[day.exercises[j].key]) { allDone = false; break; }
-      }
-      var btn = document.createElement("div");
-      btn.className = "day-btn" + (allDone ? " done" : "");
-      btn.innerHTML =
-        "<div class='day-btn-num'>" + (dayIdx < 9 ? "0" : "") + (dayIdx + 1) + "</div>" +
-        "<div class='day-btn-info'>" +
-          "<div class='day-btn-name'>" + day.name + "</div>" +
-          "<div class='day-btn-sub'>" + day.focus + "</div>" +
-        "</div>" +
-        "<div class='day-btn-arrow'>" + (allDone ? "✅" : "›") + "</div>";
-      btn.addEventListener("click", function() { openDay(dayIdx); });
-      grid.appendChild(btn);
-    })(i);
-  }
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
 
-// ══════════════════════════════════════════════
-// ROUTINE
-// ══════════════════════════════════════════════
-function openDay(dayIdx) {
-  currentDayIdx = dayIdx;
-  renderRoutine();
-  showScreen("s-routine");
+/* ---------- render ---------- */
+function renderStatus(){
+  var nx = nextSession();
+  var nxSes = SES[nx];
+  var lastTxt = hist.length
+    ? "Última registrada: sesión " + hist[hist.length - 1].s + ", el " + fmtDate(hist[hist.length - 1].d)
+    : "Todavía no registraste ninguna sesión. Empezá por la A.";
+  var h = "";
+  h += "<div class='status'>";
+  h += "<div class='next-label'>Hoy te toca</div>";
+  h += "<div class='next-big'>Sesión " + nx + "</div>";
+  h += "<div class='next-sub'>" + esc(lastTxt) + "</div>";
+  h += "<div class='pills'>";
+  ROT.forEach(function(id){
+    var isNext = id === nx;
+    h += "<a class='pill" + (isNext ? " is-next" : "") + "' href='#ses-" + id + "'" + (isNext ? " style='background:" + SES[id].color + "'" : "") + ">" + id + "</a>";
+  });
+  h += "</div>";
+  h += "<div class='chips'>";
+  h += "<span class='chip'>Peso <b>" + esc(fmtNum(profile.weight)) + " kg</b></span>";
+  h += "<span class='chip'>Grasa <b>" + esc(fmtNum(profile.fat)) + "%</b></span>";
+  h += "<span class='chip'>Músculo <b>" + esc(fmtNum(profile.muscle)) + "%</b></span>";
+  h += "<span class='chip'>Meta <b>" + esc(fmtNum(profile.goal)) + " kg</b></span>";
+  h += "</div>";
+  h += "<details class='note'><summary>Cómo funciona la rotación</summary>";
+  h += "<p>Las sesiones se hacen siempre en orden A, B, C, sin importar el día de la semana. Si entrenás 4 veces, seguís la rotación: A, B, C, A y la semana siguiente arrancás por B.</p>";
+  h += "<p>Usá el mismo peso en todas las series de un ejercicio. Anotá el peso y las reps de cada serie. Cuando completes todas las series con las reps objetivo, la página te avisa que subas el peso.</p>";
+  h += "<p>Al terminar, tocá el botón de fin de sesión: se guarda el registro y se marca la próxima.</p>";
+  h += "</details>";
+  h += "</div>";
+  document.getElementById("status").innerHTML = h;
 }
 
-function renderRoutine() {
-  var day = DAYS[currentDayIdx];
-  document.documentElement.style.setProperty("--acid", day.color);
-  document.getElementById("rtnTitle").textContent = day.name + " · " + day.id + "/5";
+function exCard(e, color){
+  var c = getCur(e.k);
+  var last = lastFor(e.k);
+  var h = "";
+  h += "<div class='ex" + (c.done ? " done" : "") + "' id='ex-" + e.k + "' style='border-left-color:" + color + "'>";
+  h += "<div class='ex-top'>";
+  h += "<button class='ex-name' type='button' data-act='open' data-k='" + e.k + "'><span class='n'>" + esc(e.n) + "</span><span class='t'>Ver técnica</span></button>";
+  h += "<button class='chk' type='button' data-act='check' data-k='" + e.k + "' aria-label='Marcar como hecho'>&#10003;</button>";
+  h += "</div>";
+  h += "<div class='meta'><span class='tag sr'>" + e.sets + "×" + e.reps + "</span><span class='tag'>" + esc(e.rest) + "</span><span class='muscle'>" + esc(e.m) + "</span></div>";
 
-  // Check completion
-  var totalEx = day.exercises.length;
-  var doneCount = 0;
-  for (var i = 0; i < totalEx; i++) {
-    if (checked[day.exercises[i].key]) doneCount++;
-  }
-  var allDone = (doneCount === totalEx);
-  document.getElementById("completeBanner").className = "complete-banner" + (allDone ? " show" : "");
-  document.getElementById("rtnDoneBadge").className   = "rtn-done-badge" + (allDone ? " show" : "");
-
-  // Nav buttons
-  document.getElementById("btnPrev").style.visibility = currentDayIdx === 0 ? "hidden" : "visible";
-  document.getElementById("btnNext").textContent = currentDayIdx === DAYS.length - 1 ? "✓ Fin" : "Siguiente →";
-
-  // Build exercise cards
-  var list = document.getElementById("exList");
-  list.innerHTML = "";
-
-  var lastGroup = null;
-  for (var i = 0; i < day.exercises.length; i++) {
-    var ex = day.exercises[i];
-
-    // Group label
-    if (ex.group !== lastGroup) {
-      var gl = document.createElement("div");
-      gl.className = "group-label";
-      gl.textContent = (GROUP_ICONS[ex.group] || "") + " " + ex.group;
-      list.appendChild(gl);
-      lastGroup = ex.group;
+  h += "<div class='last'>";
+  if(last){
+    var wTxt = (typeof last.w === "number") ? fmtNum(last.w) + " kg" : "sin peso";
+    var rTxt = last.r.length ? last.r.join("-") : "sin reps";
+    h += "Última vez (" + fmtDate(last.d) + "): <b>" + esc(wTxt) + "</b> · <b>" + esc(rTxt) + "</b>";
+    var complete = typeof last.w === "number" && last.r.length >= e.sets;
+    if(complete){
+      for(var i = 0; i < e.sets; i++){ if(!(last.r[i] >= e.reps)){ complete = false; break; } }
     }
-
-    // Card
-    var card = document.createElement("div");
-    card.className = "ex-card" + (checked[ex.key] ? " checked" : "");
-    card.id = "card-" + ex.key;
-
-    // -- ex-main (name + badge + tags + checkbox)
-    var mainDiv = document.createElement("div");
-    mainDiv.className = "ex-main";
-
-    var infoDiv = document.createElement("div");
-    infoDiv.className = "ex-info";
-
-    var nameDiv = document.createElement("div");
-    nameDiv.className = "ex-name";
-    nameDiv.textContent = ex.name;
-
-    var badgeDiv = document.createElement("div");
-    badgeDiv.className = "ex-badge";
-    badgeDiv.textContent = ex.badge;
-
-    var tagsDiv = document.createElement("div");
-    tagsDiv.className = "ex-tags";
-    tagsDiv.innerHTML =
-      "<span class='tag t-sets'>" + ex.sets + " series</span>" +
-      "<span class='tag t-reps'>" + ex.reps + " reps</span>" +
-      "<span class='tag t-rest'>" + ex.rest + " descanso</span>";
-
-    infoDiv.appendChild(nameDiv);
-    infoDiv.appendChild(badgeDiv);
-    infoDiv.appendChild(tagsDiv);
-
-    var cbDiv = document.createElement("div");
-    cbDiv.className = "ex-check" + (checked[ex.key] ? " done" : "");
-    cbDiv.textContent = checked[ex.key] ? "✓" : "";
-    cbDiv.id = "cb-" + ex.key;
-    (function(exKey) {
-      cbDiv.addEventListener("click", function() { toggleCheck(exKey); });
-    })(ex.key);
-
-    mainDiv.appendChild(infoDiv);
-    mainDiv.appendChild(cbDiv);
-    card.appendChild(mainDiv);
-
-    // -- weight row
-    var weightRow = document.createElement("div");
-    weightRow.className = "ex-weight-row";
-
-    var ewLabel = document.createElement("div");
-    ewLabel.className = "ew-label";
-    ewLabel.textContent = "Peso:";
-
-    var ewInput = document.createElement("input");
-    ewInput.className = "ew-input";
-    ewInput.id = "wi-" + ex.key;
-    ewInput.type = "text";
-    ewInput.inputMode = "decimal";
-    ewInput.placeholder = "0";
-    ewInput.value = weights[ex.key] !== undefined ? String(weights[ex.key]).replace(".", ",") : "";
-
-    var ewUnit = document.createElement("span");
-    ewUnit.className = "ew-unit";
-    ewUnit.textContent = "kg";
-
-    var ewSave = document.createElement("button");
-    ewSave.className = "ew-save";
-    ewSave.id = "save-" + ex.key;
-    ewSave.textContent = "Guardar";
-    (function(exKey) {
-      ewSave.addEventListener("click", function() { saveWeight(exKey); });
-    })(ex.key);
-
-    weightRow.appendChild(ewLabel);
-    weightRow.appendChild(ewInput);
-    weightRow.appendChild(ewUnit);
-    weightRow.appendChild(ewSave);
-    card.appendChild(weightRow);
-
-    // -- tip
-    if (ex.tip) {
-      var tipDiv = document.createElement("div");
-      tipDiv.className = "ex-tip";
-      tipDiv.textContent = ex.tip;
-      card.appendChild(tipDiv);
-    }
-
-    list.appendChild(card);
+    if(complete) h += "<br><span class='up'>Completaste " + e.sets + "×" + e.reps + ": hoy subí " + esc(e.inc) + "</span>";
+  } else {
+    h += "Sin registros todavía. Elegí un peso con el que las últimas 2 reps cuesten.";
   }
+  h += "</div>";
+
+  h += "<div class='inputs'>";
+  h += "<label class='field'><span>Peso (kg)</span>";
+  h += "<input class='in in-w' type='text' inputmode='decimal' data-k='" + e.k + "' data-f='w' value='" + esc(fmtNum(c.w)) + "' placeholder='" + esc(last && typeof last.w === "number" ? fmtNum(last.w) : "kg") + "'>";
+  h += "</label>";
+  h += "<div class='field'><span>Reps por serie</span><div class='reps'>";
+  for(var s = 0; s < e.sets; s++){
+    var val = c.r[s] !== undefined && c.r[s] !== null ? c.r[s] : "";
+    var ph = (last && last.r[s] !== undefined) ? last.r[s] : "S" + (s + 1);
+    h += "<input class='in in-r' type='text' inputmode='numeric' maxlength='2' data-k='" + e.k + "' data-f='r' data-i='" + s + "' value='" + esc(val) + "' placeholder='" + esc(ph) + "' aria-label='Serie " + (s + 1) + "'>";
+  }
+  h += "</div></div>";
+  h += "</div>";
+  h += "</div>";
+  return h;
 }
 
-// ══════════════════════════════════════════════
-// TOGGLE CHECK
-// ══════════════════════════════════════════════
-function toggleCheck(exKey) {
-  checked[exKey] = !checked[exKey];
-  storageSet("forja_checked", checked);
-
-  // Update card class
-  var card = document.getElementById("card-" + exKey);
-  if (card) {
-    if (checked[exKey]) { card.classList.add("checked"); }
-    else { card.classList.remove("checked"); }
-  }
-
-  // Update checkbox
-  var cb = document.getElementById("cb-" + exKey);
-  if (cb) {
-    cb.textContent = checked[exKey] ? "✓" : "";
-    if (checked[exKey]) { cb.classList.add("done"); }
-    else { cb.classList.remove("done"); }
-  }
-
-  // Check if day complete
-  var day = DAYS[currentDayIdx];
-  var allDone = true;
-  for (var i = 0; i < day.exercises.length; i++) {
-    if (!checked[day.exercises[i].key]) { allDone = false; break; }
-  }
-  document.getElementById("completeBanner").className = "complete-banner" + (allDone ? " show" : "");
-  document.getElementById("rtnDoneBadge").className   = "rtn-done-badge" + (allDone ? " show" : "");
+function renderSessions(){
+  var nx = nextSession();
+  var h = "";
+  SESSIONS.forEach(function(s){
+    h += "<section class='session' id='ses-" + s.id + "'>";
+    h += "<div class='ses-head'>";
+    h += "<div class='ses-letter' style='background:" + s.color + "'>" + s.id + "</div>";
+    h += "<div><div class='ses-title'>Sesión " + s.id + "</div><div class='ses-sub'>" + esc(s.sub) + "</div></div>";
+    if(s.id === nx) h += "<span class='badge-next' style='background:" + s.color + "'>Te toca</span>";
+    h += "</div>";
+    s.ex.forEach(function(e){ h += exCard(e, s.color); });
+    h += "<p class='opt'>Opcional al final: elevación de gemelos de pie, 3×12.</p>";
+    h += "<button class='finish' type='button' data-act='finish' data-s='" + s.id + "' style='background:" + s.color + "'>Terminar sesión " + s.id + "</button>";
+    h += "</section>";
+  });
+  document.getElementById("sessions").innerHTML = h;
 }
 
-// ══════════════════════════════════════════════
-// SAVE WEIGHT
-// ══════════════════════════════════════════════
-function saveWeight(exKey) {
-  var inp = document.getElementById("wi-" + exKey);
-  if (!inp) return;
+function render(){ renderStatus(); renderSessions(); }
 
-  var raw = inp.value.replace(",", ".");
-  var val = parseFloat(raw);
+/* ---------- actions ---------- */
+function toggleDone(k){
+  var c = getCur(k);
+  c.done = !c.done;
+  saveCur();
+  var card = document.getElementById("ex-" + k);
+  if(card) card.classList.toggle("done", c.done);
+}
 
-  if (isNaN(val) || val <= 0) {
-    inp.style.borderBottomColor = "#F87171";
-    setTimeout(function() { inp.style.borderBottomColor = ""; }, 1200);
+function finishSession(sid, btn){
+  if(btn.getAttribute("data-armed") !== "1"){
+    btn.setAttribute("data-armed", "1");
+    btn.classList.add("armed");
+    btn.textContent = "Tocá otra vez para guardar la sesión " + sid;
+    setTimeout(function(){
+      if(!document.body.contains(btn)) return;
+      btn.setAttribute("data-armed", "0");
+      btn.classList.remove("armed");
+      btn.textContent = "Terminar sesión " + sid;
+    }, 3500);
     return;
   }
-
-  // Save numeric value
-  weights[exKey] = val;
-  storageSet("forja_weights", weights);
-
-  // Show value with comma back in input
-  inp.value = String(val).replace(".", ",");
-
-  // Flash save button
-  var btn = document.getElementById("save-" + exKey);
-  if (btn) {
-    btn.textContent = "✅";
-    setTimeout(function() { btn.textContent = "Guardar"; }, 1400);
-  }
-}
-
-// ══════════════════════════════════════════════
-// NAV
-// ══════════════════════════════════════════════
-function goHome() {
-  document.documentElement.style.setProperty("--acid", "#E8FF47");
-  renderHome();
-  showScreen("s-home");
-}
-
-function navDay(delta) {
-  var next = currentDayIdx + delta;
-  if (next < 0) return;
-  if (next >= DAYS.length) { goHome(); return; }
-  currentDayIdx = next;
-  renderRoutine();
-  window.scrollTo(0, 0);
-}
-
-// ══════════════════════════════════════════════
-// SETTINGS
-// ══════════════════════════════════════════════
-function openSettings() {
-  document.getElementById("inWeight").value = String(profile.weight).replace(".", ",");
-  document.getElementById("inFat").value    = String(profile.fat).replace(".", ",");
-  document.getElementById("inMuscle").value = String(profile.muscle).replace(".", ",");
-  document.getElementById("inHeight").value = String(profile.height).replace(".", ",");
-  renderLog();
-  showScreen("s-settings");
-}
-
-function closeSettings() {
-  document.documentElement.style.setProperty("--acid", "#E8FF47");
-  renderHome();
-  showScreen("s-home");
-}
-
-function parseField(id) {
-  return parseFloat(document.getElementById(id).value.replace(",", "."));
-}
-
-function saveProfile() {
-  var w = parseField("inWeight");
-  var f = parseField("inFat");
-  var m = parseField("inMuscle");
-  var h = parseField("inHeight");
-
-  if (isNaN(w) || isNaN(f) || isNaN(m) || isNaN(h)) {
-    alert("Revisá los valores ingresados."); return;
-  }
-
-  // Add to log
-  var now = new Date();
-  var months = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
-  var dateStr = now.getDate() + " " + months[now.getMonth()];
-  bodyLog.push({ date: dateStr, weight: w, fat: f, muscle: m });
-  storageSet("forja_bodyLog", bodyLog);
-
-  profile.weight = w; profile.fat = f; profile.muscle = m; profile.height = h;
-  storageSet("forja_profile", profile);
-
-  renderLog();
-  var btn = document.getElementById("btnSaveProfile");
-  btn.textContent = "✅ Guardado";
-  setTimeout(function() { btn.textContent = "Guardar medidas"; }, 1500);
-}
-
-function renderLog() {
-  var container = document.getElementById("logContent");
-  if (bodyLog.length === 0) {
-    container.innerHTML = "<div class='log-empty'>Sin registros aún.</div>";
+  var ses = SES[sid];
+  var rec = {}, count = 0;
+  ses.ex.forEach(function(e){
+    var c = cur[e.k];
+    if(!c) return;
+    var w = parseNum(c.w);
+    var r = [];
+    for(var i = 0; i < e.sets; i++){
+      var v = parseInt(c.r && c.r[i], 10);
+      if(!isNaN(v)) r.push(v);
+    }
+    if(!isNaN(w) || r.length){
+      rec[e.k] = { w:isNaN(w) ? null : w, r:r };
+      count++;
+    }
+  });
+  if(!count){
+    btn.setAttribute("data-armed", "0");
+    btn.classList.remove("armed");
+    btn.textContent = "Terminar sesión " + sid;
+    toast("Anotá el peso o las reps de al menos un ejercicio antes de terminar la sesión.");
     return;
   }
-  var rows = "";
+  hist.push({ d:new Date().toISOString(), s:sid, ex:rec });
+  if(hist.length > 300) hist = hist.slice(hist.length - 300);
+  sSet("forja_sesiones", hist);
+  ses.ex.forEach(function(e){ delete cur[e.k]; });
+  saveCur();
+  render();
+  window.scrollTo(0, 0);
+  toast("Sesión " + sid + " guardada con " + count + (count === 1 ? " ejercicio" : " ejercicios") + ". Próxima: sesión " + nextSession() + ".");
+}
+
+/* ---------- event delegation ---------- */
+var sessionsEl = document.getElementById("sessions");
+
+sessionsEl.addEventListener("input", function(ev){
+  var t = ev.target;
+  var k = t.getAttribute("data-k"), f = t.getAttribute("data-f");
+  if(!k || !f || !EX[k]) return;
+  var c = getCur(k);
+  if(f === "w"){
+    var v = t.value.replace(/[^0-9.,]/g, "").slice(0, 6);
+    if(v !== t.value) t.value = v;
+    c.w = v;
+  } else {
+    var r = t.value.replace(/[^0-9]/g, "").slice(0, 2);
+    if(r !== t.value) t.value = r;
+    var i = parseInt(t.getAttribute("data-i"), 10);
+    if(!isNaN(i)) c.r[i] = r;
+  }
+  saveCur();
+});
+
+sessionsEl.addEventListener("click", function(ev){
+  var el = ev.target.closest ? ev.target.closest("[data-act]") : null;
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  if(act === "open") openEx(el.getAttribute("data-k"));
+  else if(act === "check") toggleDone(el.getAttribute("data-k"));
+  else if(act === "finish") finishSession(el.getAttribute("data-s"), el);
+});
+
+/* ---------- exercise modal ---------- */
+function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow = ""; }
+
+function openEx(k){
+  var item = EX[k];
+  if(!item) return;
+  var e = item.ex;
+  document.getElementById("exTitle").textContent = e.n;
+  document.getElementById("exSub").textContent = e.m + " · " + e.sets + "×" + e.reps + " · descanso " + e.rest;
+  var ol = document.getElementById("exSteps");
+  ol.innerHTML = "";
+  e.steps.forEach(function(st){ var li = document.createElement("li"); li.textContent = st; ol.appendChild(li); });
+  document.getElementById("exNote").textContent = e.note + " Para progresar: cuando completes " + e.sets + "×" + e.reps + ", subí " + e.inc + ".";
+  document.getElementById("exImg").href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(e.q);
+  openModal("exModal");
+}
+
+document.getElementById("exClose").addEventListener("click", function(){ closeModal("exModal"); });
+document.getElementById("exModal").addEventListener("click", function(ev){ if(ev.target === this) closeModal("exModal"); });
+
+/* ---------- settings ---------- */
+function renderBodyLog(){
+  var wrap = document.getElementById("bodyLogWrap");
   var entries = bodyLog.slice().reverse().slice(0, 12);
-  for (var i = 0; i < entries.length; i++) {
-    var entry = entries[i];
-    var prev  = i < entries.length - 1 ? entries[i + 1] : null;
-    var deltaStr = "";
-    if (prev) {
-      var d = entry.weight - prev.weight;
-      if (d !== 0) {
-        var cls  = d > 0 ? "log-pos" : "log-neg";
-        var sign = d > 0 ? "+" : "";
-        deltaStr = " <span class='" + cls + "'>(" + sign + d.toFixed(1) + " kg)</span>";
-      }
+  if(!entries.length){ wrap.innerHTML = "<div class='empty'>Sin registros todavía.</div>"; return; }
+  var h = "<table class='tbl'><thead><tr><th>Fecha</th><th>Peso</th><th>Grasa</th><th>Músculo</th></tr></thead><tbody>";
+  for(var i = 0; i < entries.length; i++){
+    var en = entries[i], prev = entries[i + 1], diff = "";
+    if(prev && typeof en.weight === "number" && typeof prev.weight === "number"){
+      var d = en.weight - prev.weight;
+      if(Math.abs(d) >= 0.05) diff = " <span class='" + (d > 0 ? "dp" : "dn") + "'>(" + (d > 0 ? "+" : "") + fmtNum(d.toFixed(1)) + ")</span>";
     }
-    rows +=
-      "<tr>" +
-        "<td>" + entry.date + "</td>" +
-        "<td><span class='log-wval'>" + entry.weight + "</span>" + deltaStr + " kg</td>" +
-        "<td>" + entry.fat + "%</td>" +
-        "<td>" + entry.muscle + "%</td>" +
-      "</tr>";
+    h += "<tr><td>" + esc(en.date) + "</td><td>" + esc(fmtNum(en.weight)) + " kg" + diff + "</td><td>" + esc(fmtNum(en.fat)) + "%</td><td>" + esc(fmtNum(en.muscle)) + "%</td></tr>";
   }
-  container.innerHTML =
-    "<table class='log-table'>" +
-      "<thead><tr><th>Fecha</th><th>Peso</th><th>Grasa</th><th>Músculo</th></tr></thead>" +
-      "<tbody>" + rows + "</tbody>" +
-    "</table>";
+  wrap.innerHTML = h + "</tbody></table>";
 }
 
-// ══════════════════════════════════════════════
-// EVENT LISTENERS — wired once, no inline onclick
-// ══════════════════════════════════════════════
-document.getElementById("btnOpenSettings").addEventListener("click",  openSettings);
-document.getElementById("btnCloseSettings").addEventListener("click", closeSettings);
-document.getElementById("btnBack").addEventListener("click",          goHome);
-document.getElementById("btnPrev").addEventListener("click",          function() { navDay(-1); });
-document.getElementById("btnNext").addEventListener("click",          function() { navDay(1); });
-document.getElementById("btnSaveProfile").addEventListener("click",   saveProfile);
+function renderHist(){
+  var wrap = document.getElementById("histWrap");
+  if(!hist.length){ wrap.innerHTML = "<div class='empty'>Todavía no terminaste ninguna sesión.</div>"; return; }
+  var items = hist.slice().reverse().slice(0, 10);
+  var h = "<table class='tbl'><thead><tr><th>Fecha</th><th>Sesión</th><th>Ejercicios anotados</th></tr></thead><tbody>";
+  items.forEach(function(it){
+    h += "<tr><td>" + fmtDate(it.d) + "</td><td>" + esc(it.s) + "</td><td>" + Object.keys(it.ex || {}).length + "</td></tr>";
+  });
+  wrap.innerHTML = h + "</tbody></table>";
+}
 
-// ══════════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════════
-renderHome();
+function openSettings(){
+  document.getElementById("inWeight").value = fmtNum(profile.weight);
+  document.getElementById("inFat").value = fmtNum(profile.fat);
+  document.getElementById("inMuscle").value = fmtNum(profile.muscle);
+  document.getElementById("inHeight").value = fmtNum(profile.height);
+  document.getElementById("inGoal").value = fmtNum(profile.goal);
+  renderBodyLog();
+  renderHist();
+  openModal("setModal");
+}
+
+function saveProfile(){
+  var w = parseNum(document.getElementById("inWeight").value);
+  var f = parseNum(document.getElementById("inFat").value);
+  var m = parseNum(document.getElementById("inMuscle").value);
+  var ht = parseNum(document.getElementById("inHeight").value);
+  var g = parseNum(document.getElementById("inGoal").value);
+  if(isNaN(w) || isNaN(f) || isNaN(m) || isNaN(ht) || isNaN(g)){
+    toast("Completá todas las medidas con números antes de guardar.");
+    return;
+  }
+  var now = new Date();
+  var mon = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  bodyLog.push({ date:now.getDate() + " " + mon[now.getMonth()], weight:w, fat:f, muscle:m });
+  sSet("forja_bodyLog", bodyLog);
+  profile.weight = w; profile.fat = f; profile.muscle = m; profile.height = ht; profile.goal = g;
+  sSet("forja_profile", profile);
+  renderBodyLog();
+  renderStatus();
+  toast("Medidas guardadas.");
+}
+
+var clearBtn = document.getElementById("clearHist");
+clearBtn.addEventListener("click", function(){
+  if(clearBtn.getAttribute("data-armed") !== "1"){
+    clearBtn.setAttribute("data-armed", "1");
+    clearBtn.textContent = "Tocá otra vez para borrar todo el historial";
+    setTimeout(function(){ clearBtn.setAttribute("data-armed", "0"); clearBtn.textContent = "Borrar historial de sesiones"; }, 3500);
+    return;
+  }
+  hist = [];
+  sSet("forja_sesiones", hist);
+  clearBtn.setAttribute("data-armed", "0");
+  clearBtn.textContent = "Borrar historial de sesiones";
+  renderHist();
+  render();
+  toast("Historial de sesiones borrado.");
+});
+
+document.getElementById("openSettings").addEventListener("click", openSettings);
+document.getElementById("setClose").addEventListener("click", function(){ closeModal("setModal"); });
+document.getElementById("setModal").addEventListener("click", function(ev){ if(ev.target === this) closeModal("setModal"); });
+document.getElementById("saveProfile").addEventListener("click", saveProfile);
+
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape"){ closeModal("exModal"); closeModal("setModal"); }
+});
+
+/* ---------- init ---------- */
+render();
 </script>
 </body>
 </html>
